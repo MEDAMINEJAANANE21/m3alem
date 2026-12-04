@@ -2,6 +2,9 @@
 
 > **B Click M3alem Ijik** — book a trusted home-service professional in a few clicks.
 
+**Live demo: [m3alem.onrender.com](https://m3alem.onrender.com)**
+Free hosting: if the demo is asleep, the first load takes about a minute.
+
 [![CI](https://github.com/MEDAMINEJAANANE21/m3alem/actions/workflows/ci.yml/badge.svg)](https://github.com/MEDAMINEJAANANE21/m3alem/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933?logo=node.js&logoColor=white)
