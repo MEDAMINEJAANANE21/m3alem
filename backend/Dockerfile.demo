@@ -1,0 +1,32 @@
+# Build context: repository root (needed for the shared package-lock.json).
+# Demo image for Render's free plan: MongoDB runs inside the container, so no Atlas cluster is
+# needed. The data is not persisted: the demo catalog is seeded again at every start.
+# For a real deployment, use backend/Dockerfile with MongoDB Atlas (see docs/DEPLOYMENT.md).
+FROM node:22-bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl gnupg ca-certificates \
+    && curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc \
+        | gpg --dearmor -o /usr/share/keyrings/mongodb-server-7.0.gpg \
+    && echo "deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] http://repo.mongodb.org/apt/debian bookworm/mongodb-org/7.0 main" \
+        > /etc/apt/sources.list.d/mongodb-org-7.0.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends mongodb-org-server \
+    && apt-get purge -y curl gnupg \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/
+COPY frontend/package.json frontend/
+RUN npm ci --omit=dev --workspace backend && npm cache clean --force
+
+COPY backend backend
+RUN chmod +x backend/scripts/start-demo.sh
+
+USER node
+EXPOSE 3000
+CMD ["backend/scripts/start-demo.sh"]

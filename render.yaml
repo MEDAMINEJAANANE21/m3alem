@@ -1,5 +1,6 @@
 # Render Blueprint — deploys the API and the website from this repository.
-# See docs/DEPLOYMENT.md. The database is a free MongoDB Atlas cluster (not managed here).
+# Demo setup: MongoDB runs inside the API container (backend/Dockerfile.demo) and the demo
+# catalog is seeded at every start. For persistent data with MongoDB Atlas, see docs/DEPLOYMENT.md.
 
 services:
   # REST API (Docker image from backend/Dockerfile)
@@ -7,14 +8,15 @@ services:
     name: m3alem-api
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
+    dockerfilePath: ./backend/Dockerfile.demo
     dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: MONGODB_URI
-        sync: false # asked when the Blueprint is created: paste the Atlas connection string
+      # Password of the seeded demo accounts, kept private (visible in the service's Environment tab)
+      - key: SEED_PASSWORD
+        generateValue: true
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
