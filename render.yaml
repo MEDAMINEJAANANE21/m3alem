@@ -34,10 +34,10 @@ services:
       - key: NODE_VERSION
         value: '22'
     routes:
-      # If Render gives the API another URL (name already taken), update it here.
+      # m3alem-api.onrender.com was already taken: Render gave the API this URL.
       - type: rewrite
         source: /api/*
-        destination: https://m3alem-api.onrender.com/api/*
+        destination: https://m3alem-api-uzha.onrender.com/api/*
     headers:
       - path: /*
         name: Content-Security-Policy
