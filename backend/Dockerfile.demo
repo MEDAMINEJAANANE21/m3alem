@@ -2,7 +2,7 @@
 # Demo image for Render's free plan: MongoDB runs inside the container, so no Atlas cluster is
 # needed. The data is not persisted: the demo catalog is seeded again at every start.
 # For a real deployment, use backend/Dockerfile with MongoDB Atlas (see docs/DEPLOYMENT.md).
-FROM node:22-bookworm-slim
+FROM node:25-bookworm-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl gnupg ca-certificates \
